@@ -413,6 +413,16 @@
               <FileType>5</FileType>
               <FilePath>.\user\app_bat.h</FilePath>
             </File>
+            <File>
+              <FileName>app_usart2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\user\app_usart2.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_usart2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\user\app_usart2.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -767,6 +777,18 @@
         </Group>
         <Group>
           <GroupName>test</GroupName>
+          <Files>
+            <File>
+              <FileName>bat_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\user\bat_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>bat_test.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\user\bat_test.h</FilePath>
+            </File>
+          </Files>
         </Group>
       </Groups>
     </Target>

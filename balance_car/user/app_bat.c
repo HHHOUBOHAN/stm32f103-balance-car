@@ -1,5 +1,7 @@
 #include "app_bat.h"
 
+static volatile float vbat = 0.0f;
+
 //
 //@简介：对电池电压检测模块进行初始化
 //
@@ -11,10 +13,10 @@ void App_Bat_Init(void)
 
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStruct = {0};
 	
-	TIM_TimeBaseInitStruct.TIM_CounterMode = TIM_CounterMode_Up;
-	TIM_TimeBaseInitStruct.TIM_Period = 9999;
-	TIM_TimeBaseInitStruct.TIM_Prescaler = 71;
-	TIM_TimeBaseInitStruct.TIM_RepetitionCounter = 0;
+	TIM_TimeBaseInitStruct.TIM_CounterMode = TIM_CounterMode_Up;//计数方向
+	TIM_TimeBaseInitStruct.TIM_Period = 9999;//自动重装载值
+	TIM_TimeBaseInitStruct.TIM_Prescaler = 71;//预分频器
+	TIM_TimeBaseInitStruct.TIM_RepetitionCounter = 0;//重复计时器
 	
 	TIM_TimeBaseInit(TIM2,&TIM_TimeBaseInitStruct);
 	
@@ -23,34 +25,73 @@ void App_Bat_Init(void)
 	TIM_Cmd(TIM2,ENABLE);//开启TIM2的开关
 	
 	//2. 对ADC进行初始化（分频器 初始化IO引脚 ）
-	RCC_ADCCLKConfig()
-	//引脚初始化
-	//ADC初始化
-	//注入序列初始化
+	RCC_ADCCLKConfig(RCC_PCLK2_Div6);
 	
+	//PB0初始化为模拟模式
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB,ENABLE);
+	GPIO_InitTypeDef GPIO_InitSruct;
 	
+	GPIO_InitSruct.GPIO_Mode = GPIO_Mode_AIN;
+	GPIO_InitSruct.GPIO_Pin = GPIO_Pin_0;
 	
+	GPIO_Init(GPIOB,&GPIO_InitSruct);
 	
+	//初始化ADC本身  
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_ADC1,ENABLE);
 	
+	ADC_InitTypeDef ADC_InitStruct;
+	ADC_InitStruct.ADC_ContinuousConvMode = DISABLE;//连续转换模式 不需要
+	ADC_InitStruct.ADC_DataAlign = ADC_DataAlign_Right;//右对齐
+	ADC_InitStruct.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;//常规序列外部触发信号  没有用常规序列 随便设置  设置为软件触发即可
+	ADC_InitStruct.ADC_Mode = DISABLE;
+	ADC_InitStruct.ADC_NbrOfChannel = 0;//常规序列的通道个数
+	ADC_InitStruct.ADC_ScanConvMode = DISABLE;//扫描模式关闭
 	
+	ADC_Init(ADC1,&ADC_InitStruct);
 	
+	//设置注入序列的参数
+	ADC_ExternalTrigInjectedConvConfig(ADC1,ADC_ExternalTrigInjecConv_T2_TRGO);//把定时器2的TRGO作为注入序列的外部触发
+	ADC_ExternalTrigInjectedConvCmd(ADC1,ENABLE);//闭合外部触发开关
+	ADC_InjectedChannelConfig(ADC1,ADC_Channel_8,1,ADC_SampleTime_1Cycles5);	
 	
+	//配置ADC的JEOC的中断
+	ADC_ITConfig(ADC1,ADC_IT_JEOC,ENABLE);
 	
+	//NVIC中断优先级分组  0 1 2 3 4 5 6  （分组0  0位抢占优先级 4位子优先级）
+	NVIC_InitTypeDef NVIC_InitStruct = {0};
+	NVIC_InitStruct.NVIC_IRQChannel = ADC1_2_IRQn;//填入中断通道号
+	NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;//是否使能中断
+	NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0;//抢占优先级 没有抢占优先级
+	NVIC_InitStruct.NVIC_IRQChannelSubPriority = 2;//子优先级
 	
-	//2. 对ADC进行初始化
-	RCC_ADCCLKConfig(RCC_PCLK2_Div6);//ADC的分频系数设置为六分频
-	
-	//初始化ADC  左对齐 右对齐（常用）
-	
-	
-	// 常规序列的外部触发    注入序列的外部触发 软件触发  ADC模式 双ADC模式  扫描模式  通道数
-	
-	//注入序列 外部触发信号 注入序列的外部触发信号的开关
-	//通道8 填入注入序列通道中  通道号  优先级 采样时间 
-	
+	NVIC_Init(&NVIC_InitStruct);
+
+	ADC_Cmd(ADC1,ENABLE);//闭合ADC的总开关
 }
 
 
+//
+//@简介：获取电池当前电压 单位是V
+//
+float App_Bat_Get(void)
+{
+	return vbat;
+}
+
+//
+//@简介：ADC1和ADC2的中断响应函数
+//
+void ADC1_2_IRQHandler(void)
+{
+	if(ADC_GetFlagStatus(ADC1,ADC_FLAG_JEOC) == SET)
+	{
+		ADC_ClearFlag(ADC1,ADC_FLAG_JEOC);
+		
+		uint16_t jdr1 = ADC_GetInjectedConversionValue(ADC1,ADC_InjectedChannel_1);
+		
+		vbat = jdr1 / 4095.0f * 8.4f;
+	}	
+}
 
 
 

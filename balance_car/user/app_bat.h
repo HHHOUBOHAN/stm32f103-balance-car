@@ -8,7 +8,7 @@
 //初始化TIM_TRGO
 
 void App_Bat_Init(void);
-
+float App_Bat_Get(void);
 
 
 
