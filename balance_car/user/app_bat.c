@@ -1,12 +1,95 @@
 #include "app_bat.h"
+#include "delay.h"
 
 static volatile float vbat = 0.0f;
+
+static void TIM2_TRGO_Init(void);
+static void ADC1_Init(void);
+static void LED_Init(void);
 
 //
 //@简介：对电池电压检测模块进行初始化
 //
-
 void App_Bat_Init(void)
+{
+	TIM2_TRGO_Init();
+	ADC1_Init();
+	LED_Init();
+}
+
+static uint32_t lastTime = 0;//上次LED切换的时间
+static uint8_t stage = 0;//LED当前状态 0-熄灭 1-点亮
+
+//
+//@简介：电池电压监测模块任务切片
+//
+void App_Bat_Proc(void)
+{
+	if(vbat > 7.9 )//电池满电，点亮3颗
+	{
+		GPIO_WriteBit(GPIOA,GPIO_Pin_4,Bit_SET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_5,Bit_SET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_6,Bit_SET);
+	}
+	else if(vbat > 7.4)//75% 点亮两颗
+	{
+		GPIO_WriteBit(GPIOA,GPIO_Pin_4,Bit_SET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_5,Bit_SET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_6,Bit_RESET);
+	}
+	else if(vbat > 7)// 50% 点亮一颗
+	{
+		GPIO_WriteBit(GPIOA,GPIO_Pin_4,Bit_SET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_5,Bit_RESET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_6,Bit_RESET);
+	}
+	else if(vbat > 6.5)//25% 全部熄灭
+	{
+		GPIO_WriteBit(GPIOA,GPIO_Pin_4,Bit_RESET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_5,Bit_RESET);
+		GPIO_WriteBit(GPIOA,GPIO_Pin_6,Bit_RESET);
+	}
+	else
+	{
+		uint32_t now = GetTick();//获取当前时间
+		if(now - lastTime > 100)
+		{
+			switch(stage)
+			{
+			case 0: //当前熄灭
+				GPIO_WriteBit(GPIOA,GPIO_Pin_4 | GPIO_Pin_5 | GPIO_Pin_6,Bit_SET);//点亮
+			  stage = 1;
+			  break;
+			case 1: //当前点亮
+				GPIO_WriteBit(GPIOA,GPIO_Pin_4 | GPIO_Pin_5 | GPIO_Pin_6,Bit_RESET);//熄灭
+        stage = 0;
+			  break;
+			}
+		}
+		lastTime = now;
+	}
+}
+
+//
+//@简介：对电源指示灯进行初始化
+//     PA4 PA5 PA6 - Out-PP
+static void LED_Init(void)
+{
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA,ENABLE);
+	
+	GPIO_InitTypeDef GPIO_InitStruct;
+	
+	GPIO_InitStruct.GPIO_Mode = GPIO_Mode_Out_PP;
+	GPIO_InitStruct.GPIO_Pin = GPIO_Pin_4 | GPIO_Pin_5 | GPIO_Pin_6;
+	GPIO_InitStruct.GPIO_Speed = GPIO_Speed_2MHz;
+	
+	GPIO_Init(GPIOA,&GPIO_InitStruct);
+}
+
+//
+//@简介：TIM2初始化
+//
+static void TIM2_TRGO_Init(void)
 {
 	//1. 初始化TIM2_TRGO 每10ms产生一个脉冲
 	RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2,ENABLE);//开启定时器2的时钟
@@ -22,8 +105,14 @@ void App_Bat_Init(void)
 	
 	TIM_SelectOutputTrigger(TIM2,TIM_TRGOSource_Update);//主机模式选择UPDATE模式
 	
-	TIM_Cmd(TIM2,ENABLE);//开启TIM2的开关
-	
+	TIM_Cmd(TIM2,ENABLE);//开启TIM2的开关  闭合时基单元总开关
+}
+
+//
+//@简介：ADC1初始化
+//
+static void ADC1_Init(void)
+{
 	//2. 对ADC进行初始化（分频器 初始化IO引脚 ）
 	RCC_ADCCLKConfig(RCC_PCLK2_Div6);
 	
@@ -68,7 +157,6 @@ void App_Bat_Init(void)
 
 	ADC_Cmd(ADC1,ENABLE);//闭合ADC的总开关
 }
-
 
 //
 //@简介：获取电池当前电压 单位是V

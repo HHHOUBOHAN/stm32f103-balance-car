@@ -339,7 +339,7 @@
               <MiscControls>--no-multibyte-chars</MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\std_periph_driver\inc;.\user;.\my_lib;.\my_lib\font;.\my_lib\font\.h</IncludePath>
+              <IncludePath>.\std_periph_driver\inc;.\user;.\my_lib;.\my_lib\font;.\my_lib\font\.h;.\test</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -422,6 +422,26 @@
               <FileName>app_usart2.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\user\app_usart2.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_button.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\user\app_button.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_button.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\user\app_button.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_pwm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\user\app_pwm.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_pwm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\user\app_pwm.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -781,12 +801,22 @@
             <File>
               <FileName>bat_test.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\user\bat_test.c</FilePath>
+              <FilePath>.\test\bat_test.c</FilePath>
             </File>
             <File>
               <FileName>bat_test.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\user\bat_test.h</FilePath>
+              <FilePath>.\test\bat_test.h</FilePath>
+            </File>
+            <File>
+              <FileName>pwm_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\test\pwm_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>pwm_test.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\test\pwm_test.h</FilePath>
             </File>
           </Files>
         </Group>

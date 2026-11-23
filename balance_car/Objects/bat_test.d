@@ -1,5 +1,5 @@
-.\objects\bat_test.o: user\bat_test.c
-.\objects\bat_test.o: user\app_bat.h
+.\objects\bat_test.o: test\bat_test.c
+.\objects\bat_test.o: .\user\app_bat.h
 .\objects\bat_test.o: .\std_periph_driver\inc\stm32f10x.h
 .\objects\bat_test.o: .\std_periph_driver\inc\core_cm3.h
 .\objects\bat_test.o: D:\STM32\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -31,6 +31,6 @@
 .\objects\bat_test.o: .\std_periph_driver\inc\stm32f10x_tim.h
 .\objects\bat_test.o: .\std_periph_driver\inc\stm32f10x_usart.h
 .\objects\bat_test.o: .\std_periph_driver\inc\stm32f10x_wwdg.h
-.\objects\bat_test.o: user\app_usart2.h
+.\objects\bat_test.o: .\user\app_usart2.h
 .\objects\bat_test.o: .\my_lib\usart.h
 .\objects\bat_test.o: .\my_lib\delay.h

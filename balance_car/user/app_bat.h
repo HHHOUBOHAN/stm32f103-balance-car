@@ -9,8 +9,7 @@
 
 void App_Bat_Init(void);
 float App_Bat_Get(void);
-
-
+void App_Bat_Proc(void);
 
 #endif //防止头文件被重引用
 
