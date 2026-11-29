@@ -36,3 +36,4 @@
 .\objects\main.o: user\app_button.h
 .\objects\main.o: user\app_pwm.h
 .\objects\main.o: .\test\pwm_test.h
+.\objects\main.o: .\test\encoder_test.h

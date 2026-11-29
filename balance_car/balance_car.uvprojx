@@ -443,6 +443,16 @@
               <FileType>5</FileType>
               <FilePath>.\user\app_pwm.h</FilePath>
             </File>
+            <File>
+              <FileName>app_encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\user\app_encoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_encoder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\user\app_encoder.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -817,6 +827,16 @@
               <FileName>pwm_test.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\test\pwm_test.h</FilePath>
+            </File>
+            <File>
+              <FileName>encoder_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\test\encoder_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>encoder_test.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\test\encoder_test.h</FilePath>
             </File>
           </Files>
         </Group>

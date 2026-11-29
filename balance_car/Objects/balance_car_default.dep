@@ -1,6 +1,6 @@
 Dependencies for Project 'balance_car', Target 'default': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
-F (.\user\main.c)(0x6B03B499)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+F (.\user\main.c)(0x6B0A9D6A)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
 I (.\std_periph_driver\inc\stm32f10x.h)(0x6B01244A)
 I (.\std_periph_driver\inc\core_cm3.h)(0x6B01244A)
 I (D:\STM32\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
@@ -37,6 +37,7 @@ I (user\app_bat.h)(0x6B02889D)
 I (user\app_button.h)(0x6B02C07A)
 I (user\app_pwm.h)(0x6B03B006)
 I (.\test\pwm_test.h)(0x6B03B2FC)
+I (.\test\encoder_test.h)(0x6B0A9375)
 F (.\user\system_stm32f10x.c)(0x6B01244A)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\system_stm32f10x.o --omf_browse .\objects\system_stm32f10x.crf --depend .\objects\system_stm32f10x.d)
 I (.\std_periph_driver\inc\stm32f10x.h)(0x6B01244A)
 I (.\std_periph_driver\inc\core_cm3.h)(0x6B01244A)
@@ -204,7 +205,7 @@ I (.\std_periph_driver\inc\stm32f10x_wwdg.h)(0x6B01244A)
 I (.\my_lib\button.h)(0x6B012449)
 I (user\app_pwm.h)(0x6B03B006)
 F (.\user\app_button.h)(0x6B02C07A)()
-F (.\user\app_pwm.c)(0x6B03B318)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\app_pwm.o --omf_browse .\objects\app_pwm.crf --depend .\objects\app_pwm.d)
+F (.\user\app_pwm.c)(0x6B03B59E)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\app_pwm.o --omf_browse .\objects\app_pwm.crf --depend .\objects\app_pwm.d)
 I (user\app_pwm.h)(0x6B03B006)
 I (.\std_periph_driver\inc\stm32f10x.h)(0x6B01244A)
 I (.\std_periph_driver\inc\core_cm3.h)(0x6B01244A)
@@ -238,6 +239,41 @@ I (.\std_periph_driver\inc\stm32f10x_usart.h)(0x6B01244A)
 I (.\std_periph_driver\inc\stm32f10x_wwdg.h)(0x6B01244A)
 I (D:\STM32\Keil_v5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
 F (.\user\app_pwm.h)(0x6B03B006)()
+F (.\user\app_encoder.c)(0x6B0B8FCB)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\app_encoder.o --omf_browse .\objects\app_encoder.crf --depend .\objects\app_encoder.d)
+I (user\app_encoder.h)(0x6B0A9375)
+I (.\std_periph_driver\inc\stm32f10x.h)(0x6B01244A)
+I (.\std_periph_driver\inc\core_cm3.h)(0x6B01244A)
+I (D:\STM32\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
+I (.\std_periph_driver\inc\cmsis_version.h)(0x6B01244A)
+I (.\std_periph_driver\inc\cmsis_compiler.h)(0x6B01244A)
+I (.\std_periph_driver\inc\cmsis_armcc.h)(0x6B01244A)
+I (.\user\system_stm32f10x.h)(0x6B01244A)
+I (.\std_periph_driver\inc\misc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_adc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_bkp.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_can.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_cec.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_crc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_dac.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_dbgmcu.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_dma.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_exti.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_flash.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_fsmc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_gpio.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_i2c.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_iwdg.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_pwr.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_rcc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_rtc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_sdio.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_spi.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_tim.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_usart.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_wwdg.h)(0x6B01244A)
+I (.\my_lib\delay.h)(0x6B012449)
+I (D:\STM32\Keil_v5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
+F (.\user\app_encoder.h)(0x6B0A9375)()
 F (.\startup\startup_stm32f10x_md.s)(0x6B01244A)(--cpu Cortex-M3 -g --apcs=interwork --pd "__MICROLIB SETA 1"-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"--pd "__UVISION_VERSION SETA 534" --pd "STM32F10X_MD SETA 1"--list .\listings\startup_stm32f10x_md.lst --xref -o .\objects\startup_stm32f10x_md.o --depend .\objects\startup_stm32f10x_md.d)
 F (.\std_periph_driver\inc\misc.h)(0x6B01244A)()
 F (.\std_periph_driver\src\misc.c)(0x6B01244A)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\misc.o --omf_browse .\objects\misc.crf --depend .\objects\misc.d)
@@ -1329,3 +1365,40 @@ I (.\std_periph_driver\inc\stm32f10x_wwdg.h)(0x6B01244A)
 I (.\user\app_pwm.h)(0x6B03B006)
 I (.\my_lib\delay.h)(0x6B012449)
 F (.\test\pwm_test.h)(0x6B03B2FC)()
+F (.\test\encoder_test.c)(0x6B0A9C5E)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\std_periph_driver\inc -I .\user -I .\my_lib -I .\my_lib\font -I .\my_lib\font\.h -I .\test --no-multibyte-chars-I"C:\ Keil_v5\Keil\STM32F1xx_DFP\2.4.1\Device\Include"-D__UVISION_VERSION="534" -DSTM32F10X_MD-o .\objects\encoder_test.o --omf_browse .\objects\encoder_test.crf --depend .\objects\encoder_test.d)
+I (test\encoder_test.h)(0x6B0A9375)
+I (.\std_periph_driver\inc\stm32f10x.h)(0x6B01244A)
+I (.\std_periph_driver\inc\core_cm3.h)(0x6B01244A)
+I (D:\STM32\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
+I (.\std_periph_driver\inc\cmsis_version.h)(0x6B01244A)
+I (.\std_periph_driver\inc\cmsis_compiler.h)(0x6B01244A)
+I (.\std_periph_driver\inc\cmsis_armcc.h)(0x6B01244A)
+I (.\user\system_stm32f10x.h)(0x6B01244A)
+I (.\std_periph_driver\inc\misc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_adc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_bkp.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_can.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_cec.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_crc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_dac.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_dbgmcu.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_dma.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_exti.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_flash.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_fsmc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_gpio.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_i2c.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_iwdg.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_pwr.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_rcc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_rtc.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_sdio.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_spi.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_tim.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_usart.h)(0x6B01244A)
+I (.\std_periph_driver\inc\stm32f10x_wwdg.h)(0x6B01244A)
+I (.\user\app_usart2.h)(0x6B02BF89)
+I (.\my_lib\usart.h)(0x6B01244A)
+I (.\my_lib\delay.h)(0x6B012449)
+I (.\user\app_encoder.h)(0x6B0A9375)
+F (.\test\encoder_test.h)(0x6B0A9375)()

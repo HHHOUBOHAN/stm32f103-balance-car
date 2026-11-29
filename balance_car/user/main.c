@@ -5,18 +5,21 @@
 #include "app_button.h"
 #include "app_pwm.h"
 #include "pwm_test.h"
+#include "encoder_test.h"
 
 
 int main(void)
 {
 	
 	//中断优先级分组
-	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_0);//分组0
-	
+	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_0);//分组0  没有抢占优先级，只有四位子优先级
+//	Encoder_M_Method_Test();
+	Encoder_T_Method_Test();
+//	Encoder_Test();
 	App_Bat_Init();
 	App_Button_Init();
 	App_PWM_Init();
-	PWM_Test();
+//	PWM_Test();
 	while(1)
 	{
 		App_Bat_Proc();
